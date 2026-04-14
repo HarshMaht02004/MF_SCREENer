@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutual Fund Screener — India's Complete Fund Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">FundScreener</span>
+      </a>
+      <div class="nav-links">
+        <a href="#advisor">Screener</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+      </div>
+      <a href="#advisor" class="btn-primary nav-cta">Screen Funds &rarr;</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <a href="#advisor" class="mobile-nav-link">Screener</a>
+    <a href="#explore" class="mobile-nav-link">Explore</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#advisor" class="mobile-nav-link mobile-nav-cta">Screen Funds &rarr;</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-canvas">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <span class="ticker-item ticker-up">HDFC Mid Cap &#9650; 2.1%</span>
+          <span class="ticker-item ticker-up">SBI Nifty Index &#9650; 1.4%</span>
+          <span class="ticker-item ticker-up">Axis ELSS &#9650; 3.2%</span>
+          <span class="ticker-item ticker-up">ICICI Bluechip &#9650; 0.8%</span>
+          <span class="ticker-item ticker-down">Nippon Liquid &#9660; 0.1%</span>
+          <span class="ticker-item ticker-up">Kotak Small Cap &#9650; 4.1%</span>
+          <span class="ticker-item ticker-up">Mirae Large Cap &#9650; 1.9%</span>
+          <span class="ticker-item ticker-up">DSP Flexi Cap &#9650; 2.5%</span>
+          <span class="ticker-item ticker-up">UTI Gilt Fund &#9650; 0.6%</span>
+          <span class="ticker-item ticker-down">Franklin Short Term &#9660; 0.2%</span>
+          <span class="ticker-item ticker-up">Tata Balanced Hybrid &#9650; 1.7%</span>
+          <span class="ticker-item ticker-up">HDFC Mid Cap &#9650; 2.1%</span>
+          <span class="ticker-item ticker-up">SBI Nifty Index &#9650; 1.4%</span>
+          <span class="ticker-item ticker-up">Axis ELSS &#9650; 3.2%</span>
+          <span class="ticker-item ticker-up">ICICI Bluechip &#9650; 0.8%</span>
+          <span class="ticker-item ticker-down">Nippon Liquid &#9660; 0.1%</span>
+          <span class="ticker-item ticker-up">Kotak Small Cap &#9650; 4.1%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+
+      <!-- CREATOR BADGE -->
+      <div class="creator-badge">
+        <div class="creator-avatar-wrap">
+          <img src="data:image/png;base64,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" alt="Creator" class="creator-avatar" />
+        </div>
+        <span class="creator-tag">CREATOR</span>
+      </div>
+
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">India's Complete Fund Database</span>
+      </div>
+
+      <h1 class="hero-title">
+        MUTUAL FUND<br/>
+        <em>SCREENER</em>
+      </h1>
+
+      <p class="hero-sub">
+        Screen, filter, and discover from 3,696 live schemes across 53 AMCs &mdash; matched to your goals, risk, and investment horizon.
+      </p>
+
+      <!-- Animated stats counter -->
+      <div class="hero-counter-bar">
+        <div class="counter-item">
+          <span class="counter-val" id="counter-schemes">0</span>
+          <span class="counter-lbl">Live Schemes</span>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <span class="counter-val" id="counter-amcs">0</span>
+          <span class="counter-lbl">AMCs</span>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <span class="counter-val" id="counter-cats">0</span>
+          <span class="counter-lbl">Categories</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#advisor" class="btn-primary btn-lg">
+          Find My Best Funds
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#explore" class="btn-ghost btn-lg">Browse All Funds</a>
+      </div>
+
+      <!-- Quick search bar in hero -->
+      <div class="hero-quicksearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="hero-search" placeholder="Quick search &mdash; try 'HDFC Mid Cap' or 'Index Fund'&hellip;" class="hero-search-input" />
+        <span class="hero-search-hint">&#9166; Search</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-container">
+
+        <div class="float-card float-card-1">
+          <div class="fc1-icon">&#127919;</div>
+          <div class="fc1-text">
+            <strong>Personalised Picks</strong>
+            <span>Matched to your profile</span>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-header">
+            <span class="dash-title">Top Recommendations</span>
+            <div class="dash-ai-badge">
+              <span class="ai-dot"></span>
+              Smart Match
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank gold-rank">1</div>
+            <div class="fr-info">
+              <div class="fr-name">HDFC Mid Cap Opportunities</div>
+              <div class="fr-cat">Equity &middot; Mid Cap</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">94%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:94%"></div></div>
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank silver-rank">2</div>
+            <div class="fr-info">
+              <div class="fr-name">SBI Nifty Index Fund</div>
+              <div class="fr-cat">Other &middot; Index Fund</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">87%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:87%"></div></div>
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank bronze-rank">3</div>
+            <div class="fr-info">
+              <div class="fr-name">Axis Long Term Equity</div>
+              <div class="fr-cat">Equity &middot; ELSS</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">81%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:81%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-2">
+          <div class="fc2-label">Top AMCs in our database</div>
+          <div class="fc2-amcs">
+            <span class="fc2-amc">HDFC</span>
+            <span class="fc2-amc">SBI</span>
+            <span class="fc2-amc">ICICI</span>
+            <span class="fc2-amc">Axis</span>
+            <span class="fc2-amc">Kotak</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVISOR / SCREENER -->
+  <section class="advisor-section" id="advisor">
+    <div class="section-header">
+      <span class="section-tag">Fund Screener</span>
+      <h2>Find Your Perfect Fund</h2>
+      <p>Our smart screener matches your profile to the best funds from 3,696 live schemes across 53 AMCs.</p>
+    </div>
+
+    <div class="advisor-inner">
+      <div class="steps-bar">
+        <div class="step active" data-step="1">
+          <div class="step-circle">1</div>
+          <span>Profile</span>
+        </div>
+        <div class="step-line" id="line-1-2"></div>
+        <div class="step" data-step="2">
+          <div class="step-circle">2</div>
+          <span>Goals</span>
+        </div>
+        <div class="step-line" id="line-2-3"></div>
+        <div class="step" data-step="3">
+          <div class="step-circle">3</div>
+          <span>Risk</span>
+        </div>
+        <div class="step-line" id="line-3-4"></div>
+        <div class="step" data-step="4">
+          <div class="step-circle">4</div>
+          <span>Results</span>
+        </div>
+      </div>
+
+      <div class="form-panels">
+
+        <!-- STEP 1 -->
+        <div class="form-panel active" id="panel-1">
+          <h3>Tell us about yourself</h3>
+          <p class="panel-sub">Help us understand your financial background</p>
+
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="inp-name" placeholder="e.g., Rahul Sharma" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label>Age Group</label>
+            <div class="chip-group" id="chips-age">
+              <div class="chip" data-val="18-25">18&ndash;25</div>
+              <div class="chip" data-val="26-35">26&ndash;35</div>
+              <div class="chip" data-val="36-45">36&ndash;45</div>
+              <div class="chip" data-val="46-55">46&ndash;55</div>
+              <div class="chip" data-val="55+">55+</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Monthly Investment Amount</label>
+            <div class="chip-group" id="chips-amount">
+              <div class="chip" data-val="500">&#8377;500</div>
+              <div class="chip" data-val="1000">&#8377;1,000</div>
+              <div class="chip" data-val="5000">&#8377;5,000</div>
+              <div class="chip" data-val="10000">&#8377;10,000</div>
+              <div class="chip" data-val="50000">&#8377;50,000+</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Investment Experience</label>
+            <div class="chip-group" id="chips-exp">
+              <div class="chip" data-val="beginner">Beginner</div>
+              <div class="chip" data-val="intermediate">Intermediate</div>
+              <div class="chip" data-val="experienced">Experienced</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" onclick="nextStep(1)">Continue &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-panel" id="panel-2">
+          <h3>What are your goals?</h3>
+          <p class="panel-sub">Select all that apply &mdash; multiple goals are fine</p>
+
+          <div class="goal-cards" id="goal-cards">
+            <div class="goal-card" data-val="wealth">
+              <span class="goal-icon">&#128200;</span>
+              <strong>Wealth Creation</strong>
+              <p>Long-term capital appreciation</p>
+            </div>
+            <div class="goal-card" data-val="retirement">
+              <span class="goal-icon">&#127958;</span>
+              <strong>Retirement</strong>
+              <p>Build a comfortable retirement corpus</p>
+            </div>
+            <div class="goal-card" data-val="tax">
+              <span class="goal-icon">&#129534;</span>
+              <strong>Tax Saving</strong>
+              <p>Save tax under Section 80C</p>
+            </div>
+            <div class="goal-card" data-val="emergency">
+              <span class="goal-icon">&#128737;</span>
+              <strong>Emergency Fund</strong>
+              <p>Stable, accessible liquid savings</p>
+            </div>
+            <div class="goal-card" data-val="income">
+              <span class="goal-icon">&#128176;</span>
+              <strong>Regular Income</strong>
+              <p>Monthly/quarterly dividends or SWP</p>
+            </div>
+            <div class="goal-card" data-val="education">
+              <span class="goal-icon">&#127891;</span>
+              <strong>Education</strong>
+              <p>Build education corpus for children</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:28px">
+            <label>Investment Horizon</label>
+            <div class="chip-group" id="chips-horizon">
+              <div class="chip" data-val="short">Under 1 Year</div>
+              <div class="chip" data-val="medium">1&ndash;3 Years</div>
+              <div class="chip" data-val="long">3&ndash;7 Years</div>
+              <div class="chip" data-val="vlong">7+ Years</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="prevStep(2)">&larr; Back</button>
+            <button class="btn-primary" onclick="nextStep(2)">Continue &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-panel" id="panel-3">
+          <h3>What's your risk appetite?</h3>
+          <p class="panel-sub">Be honest &mdash; this is the single most important input for accurate recommendations</p>
+
+          <div class="risk-cards" id="risk-cards">
+            <div class="risk-card" data-val="low" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128994;</span>
+                <strong>Conservative</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I prefer stability over returns. Capital protection matters most to me.</p>
+                <ul>
+                  <li>Liquid &amp; Overnight Funds</li>
+                  <li>Gilt &amp; Corporate Bond</li>
+                  <li>Ultra Short Duration</li>
+                </ul>
+              </div>
+            </div>
+            <div class="risk-card" data-val="medium" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128993;</span>
+                <strong>Moderate</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I want a balance of growth and safety. Some volatility is acceptable.</p>
+                <ul>
+                  <li>Large Cap &amp; Flexi Cap</li>
+                  <li>Balanced Hybrid Funds</li>
+                  <li>Index &amp; ETF Funds</li>
+                </ul>
+              </div>
+            </div>
+            <div class="risk-card" data-val="high" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128308;</span>
+                <strong>Aggressive</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I can stomach market swings for significantly higher long-term returns.</p>
+                <ul>
+                  <li>Small &amp; Mid Cap Funds</li>
+                  <li>Sectoral / Thematic</li>
+                  <li>Multi Cap &amp; Contra</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:28px">
+            <label>Preferred AMC (optional)</label>
+            <select class="form-input" id="inp-amc">
+              <option value="">Any AMC &mdash; best match across all</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="prevStep(3)">&larr; Back</button>
+            <button class="btn-primary" onclick="getRecommendations()">
+              Get My Recommendations &#10022;
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: RESULTS -->
+        <div class="form-panel" id="panel-4">
+          <div class="results-header">
+            <div class="results-intro">
+              <h3 id="results-title">Your Top Fund Picks</h3>
+              <p id="results-sub">Based on your profile</p>
+            </div>
+            <button class="btn-ghost btn-sm" onclick="resetAdvisor()">&#8634; Start Over</button>
+          </div>
+
+          <div id="results-loading" class="loading-state" style="display:none">
+            <div class="spinner"></div>
+            <p>Screening 3,696 schemes for your profile&hellip;</p>
+          </div>
+
+          <div id="results-list" class="results-list"></div>
+
+          <div id="results-footer" class="results-footer" style="display:none">
+            <p class="disclaimer">&#9888;&#65039; Mutual fund investments are subject to market risk. Please read all scheme-related documents carefully before investing. Past performance does not guarantee future results. This tool is for educational purposes only.</p>
+            <button class="btn-primary" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">Browse All Funds &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="explore-section" id="explore">
+    <div class="section-header">
+      <span class="section-tag">Full Database</span>
+      <h2>Explore All Schemes</h2>
+      <p>Search, filter, and discover from our complete database of 3,696 mutual fund schemes across 53 AMCs.</p>
+    </div>
+
+    <div class="explore-controls">
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search funds by name, AMC, category, ISIN or scheme code&hellip;" class="search-input" />
+        <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none">&#10005;</button>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="filter-type">
+          <option value="">All Types</option>
+          <option>Open Ended</option>
+          <option>Close Ended</option>
+          <option>Interval Fund</option>
+        </select>
+        <select class="filter-select" id="filter-category">
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id="filter-amc">
+          <option value="">All AMCs</option>
+        </select>
+        <button class="btn-ghost btn-sm" onclick="clearFilters()">Clear All</button>
+      </div>
+    </div>
+
+    <div class="table-meta">
+      <span id="table-count">Loading&hellip;</span>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-grid" onclick="setView('grid')" title="Grid view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="view-btn" id="btn-list" onclick="setView('list')" title="List view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="funds-container" class="funds-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-tag">About FundScreener</span>
+        <h2>Investing, made simple for every Indian.</h2>
+        <p>FundScreener aggregates scheme data from all AMFI-registered AMCs and uses smart matching to surface the right funds for retail investors &mdash; no jargon, no conflicts of interest, no commissions.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <span class="feat-icon">&#127919;</span>
+            <div>
+              <strong>Personalised Matching</strong>
+              <p>Our algorithm weighs your age, goals, risk tolerance, and time horizon to find your ideal funds.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">&#128202;</span>
+            <div>
+              <strong>Live Scheme Data</strong>
+              <p>Sourced directly from AMFI's scheme master &mdash; 3,696 live schemes from 53 registered AMCs.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">&#128274;</span>
+            <div>
+              <strong>Completely Unbiased</strong>
+              <p>No sponsored listings, no commissions. Pure data-driven recommendations for your benefit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="category-cloud" id="category-cloud"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">FundScreener</span>
+        <p>Smart mutual fund screening for every Indian investor.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#advisor">Fund Screener</a>
+        <a href="#explore">Explore Funds</a>
+        <a href="#about">About</a>
+      </div>
+      <p class="footer-disclaimer">Data sourced from AMFI (Association of Mutual Funds in India). FundScreener is an independent, non-commercial platform for educational purposes only and does not constitute financial advice. Always consult a SEBI-registered investment advisor before making investment decisions. Mutual fund investments are subject to market risks.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal" id="fund-modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div id="modal-content"></div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8679;</button>
+
+  <script src="funds_data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Hamburger menu
+    var hamburger = document.getElementById('nav-hamburger');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    function closeDrawer() {
+      hamburger.classList.remove('open');
+      drawer.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburger.addEventListener('click', function() {
+      var isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        hamburger.classList.add('open');
+        drawer.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+      }
+    });
+    drawer.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', closeDrawer);
+    });
+
+    // Hero quick search
+    document.getElementById('hero-search').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        var val = this.value.trim();
+        if (!val) return;
+        var main = document.getElementById('search-input');
+        main.value = val;
+        main.dispatchEvent(new Event('input'));
+        document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // Animated counters
+    function animateCounter(el, target) {
+      var current = 0;
+      var step = Math.ceil(target / 60);
+      var timer = setInterval(function() {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString('en-IN');
+        if (current >= target) clearInterval(timer);
+      }, 18);
+    }
+
+    var observed = false;
+    var counterObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !observed) {
+          observed = true;
+          animateCounter(document.getElementById('counter-schemes'), 3696);
+          animateCounter(document.getElementById('counter-amcs'), 53);
+          animateCounter(document.getElementById('counter-cats'), 50);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    var heroEl = document.getElementById('hero');
+    if (heroEl) counterObs.observe(heroEl);
+
+    // Back to top visibility
+    window.addEventListener('scroll', function() {
+      var btn = document.getElementById('back-to-top');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+    });
+  </script>
+</body>
+</html>
